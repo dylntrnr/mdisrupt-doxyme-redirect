@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mDisrupt — Redirecting</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 24px; text-align: center; }
+    .icon { width: 72px; height: 72px; border-radius: 14px; margin-bottom: 20px; }
+    h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+    .subtitle { font-size: 15px; color: #666; margin-bottom: 28px; line-height: 1.5; max-width: 360px; }
+    .cta-btn { display: inline-block; background: #2563eb; color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; transition: background 0.2s; }
+    .cta-btn:hover { background: #1d4ed8; }
+    .popup-note { font-size: 13px; color: #999; margin-top: 16px; }
+    .close-btn { position: fixed; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(0,0,0,0.5); color: #fff; font-size: 18px; cursor: pointer; z-index: 9999; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .close-btn:hover { background: rgba(0,0,0,0.7); }
+  </style>
+</head>
+<body>
+  <button class="close-btn" id="closeBtn" title="Close">×</button>
+  <div class="container">
+    <img src="https://mdisrupt.com/wp-content/uploads/2025/05/mdisrupt-coloredlogo.svg" alt="mDisrupt" class="icon">
+    <h1>Visit mDisrupt</h1>
+    <p class="subtitle">Earn money by sharing your clinical expertise with companies that need it. You're being taken to the mDisrupt platform.</p>
+    <a id="ctaLink" class="cta-btn" href="#" target="_blank" rel="noopener noreferrer">Go to mDisrupt →</a>
+    <p class="popup-note">Opens in a new tab</p>
+  </div>
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var appletId = params.get('appletId');
+      var utmUrl = 'https://mdisrupt.com/?utm_source=doxyme&utm_medium=app_store&utm_campaign=prototype_listing';
+      var ctaLink = document.getElementById('ctaLink');
+      ctaLink.href = utmUrl;
+
+      // Auto-open in new tab on load
+      try { window.open(utmUrl, '_blank'); } catch(e) {}
+
+      // Close overlay
+      function closeOverlay() {
+        if (appletId) {
+          var detachType = appletId.indexOf('call-frame-applet') !== -1
+            ? 'call-frame-applet:detach'
+            : 'overlay-applet:detach';
+          window.parent.postMessage({ appletId: appletId, type: detachType }, '*');
+        }
+      }
+
+      document.getElementById('closeBtn').addEventListener('click', closeOverlay);
+
+      // Also close after CTA click
+      ctaLink.addEventListener('click', function() {
+        setTimeout(closeOverlay, 500);
+      });
+    })();
+  </script>
+</body>
+</html>
